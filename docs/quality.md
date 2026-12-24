@@ -14,7 +14,7 @@ A cobertura atual é intencionalmente pequena: teste do endpoint de saúde, resp
 
 ## Estratégia por etapa
 
-Seguir critérios M01–M40 e cenários T01–T32 do KARVON v2.0. Priorizar isolamento entre empresas, revogação de acesso, concorrência, idempotência, reconciliação, valores monetários e troca de contexto.
+Seguir critérios M01–M45 e cenários T01–T32 do KARVON v2.1. Priorizar isolamento entre empresas, revogação de acesso, concorrência, idempotência, reconciliação, valores monetários e troca de contexto.
 
 Quando o primeiro fluxo persistente entrar, usar PostgreSQL real descartável para RLS, transações, concorrência, outbox e River; simuladores HTTP para provedores externos. Adicionar E2E com Playwright quando jornadas utilizáveis existirem. Verificar que respostas tardias de uma empresa não reapareçam depois de trocar ou perder acesso ao contexto.
 

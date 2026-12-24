@@ -2,7 +2,7 @@
 
 ## Estado atual
 
-- O resumo do produto e os identificadores M01–M40 estão em [PRODUCT.md](PRODUCT.md).
+- O resumo do produto e os identificadores M01–M45 estão em [PRODUCT.md](PRODUCT.md).
 - A fundação está na VPS: API Go/Chi com /healthz, interface React/TypeScript/Vite em estrutura inicial FSD e PostgreSQL de desenvolvimento isolado por Compose.
 - Ainda não existem módulos de negócio, autenticação, contratos OpenAPI, migrações, sqlc, River nem worker.
 - O estado implementado e a arquitetura-alvo estão distinguidos em [docs/architecture.md](docs/architecture.md).

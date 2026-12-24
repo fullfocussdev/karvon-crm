@@ -3,7 +3,7 @@
 ## Fonte e checkout
 
 - Toolkit: soumatheusgomes/vibe-coding-toolkit, revisão 7ef68dd7b00ddfc5cd464458855e4ab66dd2128f.
-- Especificação do produto: KARVON v2.0, de 24/12/2026; a fonte completa permanece fora do repositório.
+- Especificação do produto: KARVON v2.1, de 24/12/2026; a fonte completa permanece fora do repositório.
 - Repositório: fullfocussdev/karvon-crm.
 - Workspace: /home/karvon/work/karvon-crm, usuário sem privilégios karvon.
 - Branch de preparação: setup/karvon-workspace, baseada no commit remoto 38b96987a9c3695aa3b4324efd9827dd9e889af0.
