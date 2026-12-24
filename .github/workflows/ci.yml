@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  api:
+    name: API · Go
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Set up Go
+        uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+        with:
+          go-version-file: services/api/go.mod
+          cache-dependency-path: services/api/go.sum
+      - name: Check formatting
+        run: test -z "$(gofmt -l services/api)"
+      - name: Verify modules
+        working-directory: services/api
+        run: go mod verify
+      - name: Vet
+        working-directory: services/api
+        run: go vet ./...
+      - name: Test
+        working-directory: services/api
+        run: go test -race ./...
+      - name: Build
+        working-directory: services/api
+        run: go build ./...
+
+  web:
+    name: Web · React
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - name: Install pnpm
+        run: npm install --global pnpm@12.30.1
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm web:lint
+      - name: Typecheck
+        run: pnpm web:typecheck
+      - name: Test
+        run: pnpm web:test
+      - name: Build
+        run: pnpm web:build
+
+  infrastructure:
+    name: Infrastructure configuration
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Validate Compose
+        env:
+          POSTGRES_USER: karvon_ci
+          POSTGRES_PASSWORD: ci-config-only
+          POSTGRES_DB: karvon_ci
+        run: docker compose config --quiet

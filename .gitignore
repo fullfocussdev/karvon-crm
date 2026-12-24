@@ -1,0 +1,14 @@
+# Local environment
+.env
+.env.*
+!.env.example
+
+# Node and frontend output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Go output
+services/api/bin/
+*.test
