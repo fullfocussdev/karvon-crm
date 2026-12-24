@@ -2,7 +2,7 @@
 
 ## Direção do produto
 
-A especificação KARVON v2.0 define um monólito modular em Go com API e worker como processos separados. A stack-alvo inclui Chi, pgx/v5, sqlc, River e PostgreSQL. O frontend usa React, TypeScript estrito, Vite e Feature-Sliced Design. Contratos REST são versionados em OpenAPI; eventos também têm versão explícita.
+A especificação KARVON v2.1 define um monólito modular em Go com API e worker como processos separados. A stack-alvo inclui Chi, pgx/v5, sqlc, River e PostgreSQL. O frontend usa React, TypeScript estrito, Vite e Feature-Sliced Design. Contratos REST são versionados em OpenAPI; eventos também têm versão explícita.
 
 PostgreSQL é a fonte de verdade. Supabase Auth é a referência de identidade e arquivos ficam em armazenamento privado compatível com S3. Redis só entra diante de necessidade medida. A arquitetura-alvo não significa que esses componentes já estejam implementados.
 
