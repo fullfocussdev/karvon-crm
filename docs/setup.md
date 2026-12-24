@@ -7,7 +7,7 @@
 - Repositório: fullfocussdev/karvon-crm.
 - Workspace: /home/karvon/work/karvon-crm, usuário sem privilégios karvon.
 - Branch de preparação: setup/karvon-workspace, baseada no commit remoto 38b96987a9c3695aa3b4324efd9827dd9e889af0.
-- Há documentação, skills, manifests, lockfiles e fundação executável no workspace. Ainda não há commit ou push real.
+- Há documentação, skills, manifests, lockfiles e fundação executável no workspace. O commit 8b48481 foi publicado na branch setup/karvon-workspace.
 
 ## Ambiente da VPS
 
@@ -32,8 +32,8 @@ Go e Node ficam em /opt/karvon-toolchains, com links em /usr/local/bin. O Postgr
 - Alias SSH local: karvon-vps, destino 189.12.94.19.
 - Host: srv2306366; fingerprint ED25519 confirmado: SHA256:IXzqZi6rkVlNd4ScK4t1RgzXkhtCrSQNuOJTYp+qsUY.
 - Chave privada do cliente permanece em C:/Users/lopes/.ssh/karvon-vps.
-- Deploy key GitHub, escopo deste repositório, fingerprint SHA256:rFj35BiFNubJeyIC2qPHUz6bTdSNNaqsBZNMyMRkWAc. Autenticação SSH e git push --dry-run passaram; nenhum push real ocorreu.
-- O workflow CI verifica PRs e pushes na main, mas só aparecerá no GitHub depois de um push autorizado.
+- Deploy key GitHub, escopo deste repositório, fingerprint SHA256:rFj35BiFNubJeyIC2qPHUz6bTdSNNaqsBZNMyMRkWAc. Autenticação SSH e git push --dry-run passaram; a branch setup/karvon-workspace foi enviada com o commit 8b484818487544e6757b56d7cb0a73993ad262b6.
+- O workflow CI verifica PRs e pushes na main. A branch de preparação foi enviada, mas ainda não há execução: não foi aberto PR nem alterada a main.
 - Coolify ainda não tem aplicação KARVON conectada. Nenhum deploy foi executado; domínio e runtime publicável permanecem pendentes.
 
 ## Estado técnico
@@ -53,13 +53,13 @@ Go e Node ficam em /opt/karvon-toolchains, com links em /usr/local/bin. O Postgr
 - O container PostgreSQL ficou healthy; pg_isready confirmou que o servidor aceita conexões.
 - A revisão independente identificou a ordem do cache pnpm na CI. O cache foi removido para que o workflow não dependa do pnpm pré-instalado no runner.
 - git diff --check passou depois da restauração deste documento.
-- Nenhum commit, push, deploy ou reinício da VPS aconteceu.
+- A branch de preparação está publicada; não houve PR, alteração da main, deploy ou reinício da VPS.
 
 O kernel mais novo continua pendente de reinicialização. Nenhuma reinicialização foi feita.
 
 ## Próximos passos
 
-1. Revisar a fundação com o proprietário e integrar pelo fluxo Git escolhido.
+1. Abrir um PR para executar os gates no GitHub e revisar a fundação antes de integrar na main.
 2. Implementar o primeiro fluxo vertical de negócio, com contrato, migrações e testes de isolamento.
 3. Preparar o runtime e conectar o Coolify para deploy automático de staging após a integração na main; produção segue release aprovada e rollback.
 4. Definir o domínio antes de publicar URLs externas.

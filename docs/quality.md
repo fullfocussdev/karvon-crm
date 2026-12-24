@@ -8,7 +8,7 @@ make check é o comando canônico na VPS. Ele executa:
 - Frontend: Oxlint, TypeScript, Vitest e build de produção.
 - Infraestrutura: validação sintática do Compose.
 
-O workflow .github/workflows/ci.yml replica esses gates em pull requests e pushes na main, com permissões somente de leitura. O workflow ainda precisa de um push autorizado para aparecer como execução no GitHub.
+O workflow .github/workflows/ci.yml replica esses gates em pull requests e pushes na main, com permissões somente de leitura. A branch setup/karvon-workspace foi enviada, mas não há execução no GitHub porque o workflow roda em pull requests e pushes na main. Abrir um PR é o próximo gatilho de CI.
 
 A cobertura atual é intencionalmente pequena: teste do endpoint de saúde, resposta 404 da API e teste semântico da página inicial. Ainda não há testes de integração PostgreSQL, migrações, autenticação, tenant isolation, outbox ou jornadas do produto.
 

@@ -51,7 +51,7 @@ A interface pode ser iniciada na VPS com pnpm --dir apps/web dev; o Vite usa loo
 
 ## Git e publicação
 
-A branch atual é setup/karvon-workspace. O fetch usa HTTPS público e o push usa o alias github-karvon, com deploy key dedicada no escopo do repositório. git push --dry-run foi validado, mas nenhum push ou commit real aconteceu.
+A branch atual setup/karvon-workspace foi publicada no GitHub pelo alias github-karvon, com deploy key dedicada ao repositório. O commit de fundação é 8b48481. Não foi aberto PR nem alterada a main.
 
 A direção é validar PRs na CI, integrar na main e usar deploy automático de staging no Coolify depois de conectar a aplicação. A aplicação, domínio e produção ainda não foram configurados.
 
